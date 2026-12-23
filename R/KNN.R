@@ -600,41 +600,7 @@ plotExpVars <- function(xtrn,ytrn,xtst,ytst,k,eVars,maxEVal,lossFtn,
 
 knnest <- function(y,xdata,k,nearf=meany)
 {
-   ### if (class(xdata) != 'preknn' && class(xdata) != 'knn') 
-   if (!inherits(xdata,'preknn') && !inherits(xdata,'knn'))
-      stop('must call preprocessx() first')
-   # take only the idxs for our value of k
-   idxs <- xdata$idxs 
-   if (ncol(idxs) < k) stop('k must be <= kmax')
-   if (is.vector(y)) y <- as.matrix(y)
-   if (ncol(y) == 2) stop('for 2-class case, use Y = 0,1 vector')
-   idx <- idxs [,1:k]
-   # set idxrows[[i]] to row i of idx, the indices of
-   # the neighbors of the i-th observation
-   idxrows <- matrixtolist(1,idx)
-   # now do the kNN smoothing
-   # first, form the neighborhoods
-   x <- xdata$x
-   xy <- cbind(x,y)
-   nycol <- ncol(y)  # how many cols in xy are y?
-   # ftn to form one neighborhood (x and y vals)
-   form1nbhd <-  function(idxrow) xy[idxrow,]
-   # now form all the neighborhoods
-   nearxy <- lapply(idxrows,function(idxrow) xy[idxrow,])
-   # now nearxy[[i]] is the rows of x corresponding to 
-   # neighbors of x[i,], together with the associated Y values
-
-   # now find the estimated regression function values at each point in
-   # the training set
-   regest <- sapply(1:nrow(x),
-      function(i) nearf(x[i,],nearxy[[i]]))
-   regest <- if (nycol > 1) t(regest) else as.matrix(regest)
-   xdata$regest <- regest
-   xdata$nycol <- nycol
-   xdata$y <- y
-   xdata$k <- k
-   class(xdata) <- 'knn'
-   xdata
+   stop('Deprecated, use kNN instead')
 }
 
 ######################  preprocessx()  ###############################
